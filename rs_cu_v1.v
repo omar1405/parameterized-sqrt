@@ -18,20 +18,21 @@ assign state=ps;
 always@(*)
 	case(ps)
 		s0	:	if(start) 
-				ns<=s1;
+				ns=s1;
 				else 
-				ns<=s0;
-		s1	:	ns<=s2;
-		s2	:	ns<=s3;
-		s3	:	ns<=s4;	//bsign decision only affects OPL
-		s4	:	ns<=s5;
-		s5	:	ns<=s6;
-		s6	:	ns<=s7;	//bsign decision only affects OPL
-		s7	:	ns<=s8;
+				ns=s0;
+		s1	:	ns=s2;
+		s2	:	ns=s3;
+		s3	:	ns=s4;	//bsign decision only affects OPL
+		s4	:	ns=s5;
+		s5	:	ns=s6;
+		s6	:	ns=s7;	//bsign decision only affects OPL
+		s7	:	ns=s8;
 		s8	:	if(neq0) 
-				ns<=s0;
+				ns=s0;
 				else 
-				ns<=s4;
+				ns=s4;
+		default	:	ns=s0;	//unused codes return to idle (no latch)
 	endcase
 
 //SR
